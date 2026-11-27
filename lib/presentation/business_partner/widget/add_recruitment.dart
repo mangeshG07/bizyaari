@@ -32,9 +32,8 @@ class _AddRecruitmentState extends State<AddRecruitment> {
       () => controller.isMainLoading.isTrue
           ? LoadingWidget(color: primaryColor)
           : SingleChildScrollView(
-              padding: EdgeInsets.symmetric(
-                horizontal: 12.w,
-              ).copyWith(bottom: 12.h),
+              padding: EdgeInsets.symmetric(horizontal: 12.w)
+                  .copyWith(bottom: 12.h),
               child: Form(
                 key: controller.partnerKey,
                 child: Column(
@@ -165,7 +164,7 @@ class _AddRecruitmentState extends State<AddRecruitment> {
           items: (filter, infiniteScrollProps) => catController.categories
               .map((item) => item['name'].toString())
               .toList(),
-          popupProps: PopupPropsMultiSelection.menu(
+          popupProps: MultiSelectionPopupProps.menu(
             showSelectedItems: false,
             menuProps: MenuProps(
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -173,7 +172,7 @@ class _AddRecruitmentState extends State<AddRecruitment> {
             ),
             constraints: const BoxConstraints(maxHeight: 300),
           ),
-          onChanged: (List<String> selectedItems) {
+          onSelected: (List<String> selectedItems) {
             controller.selectedBusiness.assignAll(getIdsByNames(selectedItems));
           },
         ),

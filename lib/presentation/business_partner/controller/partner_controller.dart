@@ -158,9 +158,8 @@ class PartnerDataController extends GetxController {
         return;
       }
 
-      DateTime backendTime = DateFormat(
-        'MMM dd, yyyy hh:mm a',
-      ).parse(lastUpdated);
+      DateTime backendTime = DateFormat('MMM dd, yyyy hh:mm a')
+          .parse(lastUpdated);
 
       DateTime now = DateTime.now();
 

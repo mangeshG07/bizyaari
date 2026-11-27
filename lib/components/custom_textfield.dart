@@ -10,6 +10,7 @@ Widget buildTextField({
   bool? obscureText = false,
   bool? enabled = true,
   int? maxLines = 1,
+  int? minLines = 1,
   Color? fillColor = Colors.white,
   TextInputType? keyboardType = TextInputType.text,
   List<TextInputFormatter>? inputFormatters,
@@ -17,6 +18,7 @@ Widget buildTextField({
   return TextFormField(
     enabled: enabled,
     maxLines: maxLines,
+    minLines: minLines,
     style: TextStyle(fontSize: 14.sp, color: primaryBlack),
     controller: controller,
     keyboardType: keyboardType,
@@ -44,7 +46,6 @@ InputDecoration inputDecoration({
   return InputDecoration(
     contentPadding: const EdgeInsets.all(15),
     filled: true,
-    // fillColor: Theme.of(Get.context!).appBarTheme.backgroundColor,
     fillColor: fillColor,
     labelText: hintText,
     labelStyle: TextStyle(color: Colors.grey, fontSize: 14.sp),

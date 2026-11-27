@@ -1,7 +1,9 @@
 import 'package:businessbuddy/utils/exported_path.dart';
 
 class NewFeed extends StatefulWidget {
-  const NewFeed({super.key});
+  final bool autoLoad;
+
+  const NewFeed({super.key, this.autoLoad = true});
 
   @override
   State<NewFeed> createState() => _NewFeedState();
@@ -18,7 +20,9 @@ class _NewFeedState extends State<NewFeed> {
       checkInternetAndShowPopup();
       getIt<GlobalVideoMuteController>().makeViewFalse();
       getIt<SpecialOfferController>().resetData();
-      controller.getFeeds(isRefresh: true);
+      if (widget.autoLoad) {
+        controller.getFeeds(isRefresh: true);
+      }
     });
   }
 

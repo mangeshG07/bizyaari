@@ -52,6 +52,8 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
 
@@ -60,15 +62,28 @@
 
 
                 <!-- /{slug}/post/{id} -->
+
+<!--                <data-->
+<!--                    android:scheme="http"-->
+<!--                    android:host="192.168.29.37"-->
+<!--                    android:pathPrefix="/bizyaari/" />-->
+
+<!--                <data-->
+<!--                    android:scheme="http"-->
+<!--                    android:host="192.168.29.37"-->
+<!--                    android:pathPattern="/bizyaari/.*/offer/.*" />-->
+
+
+
                 <data
                     android:scheme="https"
-                    android:host="beta.bizyaari.com"
+                    android:host="bizyaari.diabot.in"
                     android:pathPattern="/.*/post/.*" />
 
-                <!-- /{slug}/offer/{id} -->
+<!--                 /{slug}/offer/{id} -->
                 <data
                     android:scheme="https"
-                    android:host="beta.bizyaari.com"
+                    android:host="bizyaari.diabot.in"
                     android:pathPattern="/.*/offer/.*" />
             </intent-filter>
             <intent-filter>

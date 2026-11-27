@@ -28,4 +28,5 @@ class Routes {
   static const String tutorials = '/tutorials';
   static const String helpAndSupport = '/helpNSupport';
   static const String blockUserList = '/blockUserList';
+  static const String generateWithAI = '/generateWithAI';
 }

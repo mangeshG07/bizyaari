@@ -40,3 +40,8 @@ double calcHeight(List items) {
 launchURL(String url) async {
   launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 }
+
+
+void removeFocus() {
+  FocusManager.instance.primaryFocus!.unfocus();
+}

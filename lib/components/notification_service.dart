@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import '../utils/exported_path.dart';
 
 class NotificationService {
@@ -66,8 +67,8 @@ class NotificationService {
         InitializationSettings(android: androidSettings, iOS: iosSettings);
 
     await _localNotificationsPlugin.initialize(
-      initializationSettings,
       onDidReceiveNotificationResponse: _onNotificationTap,
+      settings: initializationSettings,
     );
 
     // Create notification channel for Android
@@ -126,10 +127,10 @@ class NotificationService {
     );
 
     await _localNotificationsPlugin.show(
-      Random().nextInt(1000),
-      title ?? 'Notification',
-      body ?? 'New notification',
-      platformDetails,
+      id: Random().nextInt(1000),
+      title: title ?? 'Notification',
+      body: body ?? 'New notification',
+      notificationDetails: platformDetails,
       payload: payload,
     );
   }

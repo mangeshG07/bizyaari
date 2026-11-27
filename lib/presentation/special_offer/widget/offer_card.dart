@@ -547,6 +547,7 @@ class OfferCard extends StatelessWidget {
               type: ShareEntityType.offer,
               id: data['id']?.toString() ?? '',
               slug: data['business_slug']?.toString() ?? '',
+              code: data['unique_code']?.toString() ?? '',
             );
           },
           child: EngagementAction(
@@ -603,7 +604,11 @@ class OfferCard extends StatelessWidget {
       return;
     }
     Get.bottomSheet(
-      CommentsBottomSheet(postId: data['id']?.toString() ?? '', isPost: false,isSingle: false,),
+      CommentsBottomSheet(
+        postId: data['id']?.toString() ?? '',
+        isPost: false,
+        isSingle: false,
+      ),
       isDismissible: true,
       isScrollControlled: true,
       backgroundColor: Colors.grey.withValues(alpha: 0.05),

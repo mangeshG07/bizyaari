@@ -1503,7 +1503,7 @@ void checkLogin({required bool status, required String message}) async {
 Widget buildHeadingWithButton({
   required String title,
   required String rightText,
-  required var onTap,
+  required dynamic onTap,
   bool isMore = true,
 }) {
   return Row(

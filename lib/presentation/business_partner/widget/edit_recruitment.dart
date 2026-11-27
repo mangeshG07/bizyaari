@@ -182,7 +182,7 @@ class _EditRecruitmentState extends State<EditRecruitment> {
           items: (filter, infiniteScrollProps) => catController.categories
               .map((item) => item['name'].toString())
               .toList(),
-          popupProps: PopupPropsMultiSelection.menu(
+          popupProps: MultiSelectionPopupProps.menu(
             showSelectedItems: false,
             menuProps: MenuProps(
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -190,7 +190,7 @@ class _EditRecruitmentState extends State<EditRecruitment> {
             ),
             constraints: const BoxConstraints(maxHeight: 300),
           ),
-          onChanged: (List<String> selectedItems) {
+          onSelected: (List<String> selectedItems) {
             controller.selectedBusiness.value = selectedItems;
           },
         ),

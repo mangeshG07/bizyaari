@@ -455,7 +455,7 @@ class CatItemCard extends StatelessWidget {
   // }
 
   Widget _buildActionButton({
-    required var icon,
+    required dynamic icon,
     required String text,
     required VoidCallback? onPressed,
     required Color backgroundColor,

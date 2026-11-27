@@ -1,7 +1,9 @@
 //system
 export 'package:flutter/material.dart';
+
 export 'dart:async';
 export 'dart:convert';
+
 export 'package:flutter/services.dart';
 export 'package:flutter/gestures.dart';
 
@@ -37,11 +39,14 @@ export 'package:businessbuddy/presentation/profile/widget/edit_profile.dart';
 export 'package:businessbuddy/presentation/profile/widget/followers_list.dart';
 export 'package:businessbuddy/presentation/profile/widget/following_list.dart';
 export 'package:businessbuddy/presentation/profile/widget/tutorials.dart';
+
 export '../presentation/home_screen/widget/business/widget/edit_offer.dart';
 export '../presentation/profile/view/profile_screen.dart';
 export '../presentation/profile/widget/help_support.dart';
 export '../presentation/socket/services/socket_binding.dart';
 export '../presentation/socket/view/chat_test.dart';
+
+export 'package:businessbuddy/presentation/home_screen/widget/business/widget/add_with_ai.dart';
 
 //widget
 export 'package:businessbuddy/network/all_url.dart';
@@ -71,6 +76,7 @@ export 'package:businessbuddy/utils/like_animation.dart';
 export 'package:businessbuddy/presentation/home_screen/widget/feeds/widget/single_post.dart';
 export 'package:businessbuddy/presentation/special_offer/widget/single_offer.dart';
 export 'package:businessbuddy/common/popup_manager.dart';
+export 'package:businessbuddy/network/ai_service_image.dart';
 
 //component
 export 'package:businessbuddy/components/screenutil_config.dart';
@@ -109,6 +115,8 @@ export 'package:businessbuddy/presentation/business_partner/widget/business_bott
 export 'package:businessbuddy/components/video_timeline.dart';
 export 'package:businessbuddy/components/dimens.dart';
 export 'package:businessbuddy/components/size_context.dart';
+export 'package:businessbuddy/network/ai_image_composer.dart';
+export 'package:businessbuddy/network/ai_image_prompt_builder.dart';
 
 //controller
 export 'package:businessbuddy/common/deeplink_controller.dart';
@@ -170,3 +178,4 @@ export 'package:visibility_detector/visibility_detector.dart';
 export 'package:get_thumbnail_video/index.dart';
 export 'package:get_thumbnail_video/video_thumbnail.dart';
 export 'package:showcaseview/showcaseview.dart';
+export 'package:flutter_dotenv/flutter_dotenv.dart';

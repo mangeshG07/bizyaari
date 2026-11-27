@@ -24,7 +24,12 @@ class _InstagramPostViewState extends State<InstagramPostView> {
 
   @override
   void initState() {
-    controller.getSinglePost(widget.postId.toString());
+    if (widget.isFrom == 'deep') {
+      controller.getSinglePost('', code: widget.postId.toString());
+    } else {
+      controller.getSinglePost(widget.postId.toString());
+    }
+
     getIt<GlobalVideoMuteController>().makeViewTrue();
     super.initState();
   }
@@ -367,6 +372,7 @@ class _InstagramPostViewState extends State<InstagramPostView> {
       type: ShareEntityType.post,
       id: widget.postId.toString(),
       slug: controller.singlePost['business_slug']?.toString() ?? '',
+      code: controller.singlePost['unique_code']?.toString() ?? '',
     );
   }
 

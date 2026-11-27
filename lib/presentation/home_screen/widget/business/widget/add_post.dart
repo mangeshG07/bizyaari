@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:businessbuddy/utils/exported_path.dart';
 
 class AddPost extends StatefulWidget {
@@ -14,10 +15,21 @@ class _AddPostState extends State<AddPost> {
 
   @override
   void initState() {
-    controller.postImage.value = null;
-    controller.postVideo.value = null;
-    controller.postAbout.text = '';
     super.initState();
+    final args = Get.arguments;
+
+    final bool preserveData = args?['preserveData'] == true;
+
+    if (preserveData) {
+      controller.postImage.value = args['image'];
+      controller.postVideo.value = null;
+      controller.postAbout.text = args['description'] ?? '';
+    } else {
+      // Fresh AddPost screen
+      controller.postImage.value = null;
+      controller.postVideo.value = null;
+      controller.postAbout.clear();
+    }
   }
 
   @override

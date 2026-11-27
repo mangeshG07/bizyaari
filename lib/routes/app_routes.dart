@@ -1,4 +1,5 @@
 import 'package:businessbuddy/common/global_search.dart';
+
 import '../utils/exported_path.dart';
 
 class AppRoutes {
@@ -26,5 +27,6 @@ class AppRoutes {
     GetPage(name: Routes.tutorials, page: () => TutorialsList()),
     GetPage(name: Routes.helpAndSupport, page: () => HelpSupportScreen()),
     GetPage(name: Routes.blockUserList, page: () => BlockUserList()),
+    GetPage(name: Routes.generateWithAI, page: () => AddWithAi()),
   ];
 }

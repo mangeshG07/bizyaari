@@ -1,5 +1,6 @@
 import 'package:businessbuddy/utils/exported_path.dart';
 
+
 /// Firebase background notification handler
 @pragma('vm:entry-point')
 Future<void> backgroundHandler(RemoteMessage message) async {
@@ -11,6 +12,7 @@ Future<void> backgroundHandler(RemoteMessage message) async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: '.env');
 
   /// Initialize Firebase
   await Firebase.initializeApp();
@@ -19,9 +21,11 @@ void main() async {
   /// Dependency Injection
   await configureDependencies();
 
-  /// Global controllers
-  Get.put(DeepLinkController());
+  // Global Deep Link Controller
+  Get.put(DeepLinkController(), permanent: true);
+  // Demo service
   await getIt<DemoService>().init();
+
   runApp(const MyApp());
 }
 
@@ -43,7 +47,7 @@ class MyApp extends StatelessWidget {
             data: themeController.isDark.value
                 ? AppTheme.darkTheme
                 : AppTheme.lightTheme,
-            child:GetMaterialApp(
+            child: GetMaterialApp(
               title: 'BizYaari',
               debugShowCheckedModeBanner: false,
 

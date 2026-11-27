@@ -24,7 +24,7 @@ class FeedsController extends GetxController {
       hasMore = true;
       feedList.clear();
     }
-
+    // print('enter 1');
     currentPage == 1 ? isLoading.value = showLoading : isLoadMore.value = true;
 
     final userId = await LocalStorage.getString('user_id') ?? '';
@@ -37,18 +37,17 @@ class FeedsController extends GetxController {
               getIt<SpecialOfferController>().lng.value.isNotEmpty
           ? '${getIt<SpecialOfferController>().lat.value},${getIt<SpecialOfferController>().lng.value}'
           : '';
-      // print('location============<$location');
-      // print('lat============<${'$lat,$lng'}');
-      // print('userId============<$userId');
+
       final response = await _apiService.getFeeds(
         '$lat,$lng',
+        // '18.5204,73.8567',
         userId,
         getIt<SpecialOfferController>().selectedCategory.value,
         getIt<SpecialOfferController>().selectedDateRange.value,
         location,
+        // '18.5204,73.8567',
         currentPage.toString(),
       );
-
       if (response['common']['status'] == true) {
         final data = response['data'];
 
@@ -267,13 +266,17 @@ class FeedsController extends GetxController {
   final newComment = ''.obs;
   final commentTextController = TextEditingController();
 
-  Future<void> getSinglePost(String postId, {bool showLoading = true}) async {
+  Future<void> getSinglePost(
+    String postId, {
+    bool showLoading = true,
+    String code = '',
+  }) async {
     if (showLoading) isCommentLoading.value = true;
     postData.clear();
     comments.clear();
     final userId = await LocalStorage.getString('user_id') ?? '';
     try {
-      final response = await _apiService.postDetails(postId, userId);
+      final response = await _apiService.postDetails(postId, userId, code);
 
       if (response['common']['status'] == true) {
         postData.value = response['data'] ?? {};

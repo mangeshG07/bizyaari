@@ -19,7 +19,6 @@ class LocationController extends GetxController {
     try {
       final position = await _locationService.getCurrentLocation();
       if (position == null) return;
-
       latitude.value = position.latitude;
       longitude.value = position.longitude;
       isLocationReady.value = true;
@@ -39,7 +38,6 @@ class LocationController extends GetxController {
 
   Future<bool> get isManual async =>
       await LocalStorage.getString('address_source') == 'manual';
-
 
   /// ✅ ONLY returns true/false (NO UI here)
   Future<bool> requestLocationPermission() async {
@@ -64,5 +62,3 @@ class LocationController extends GetxController {
     }
   }
 }
-
-

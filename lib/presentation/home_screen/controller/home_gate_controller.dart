@@ -1,4 +1,5 @@
 import 'package:geolocator/geolocator.dart';
+
 import '../../../utils/exported_path.dart';
 
 @lazySingleton

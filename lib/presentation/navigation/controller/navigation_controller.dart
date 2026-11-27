@@ -48,7 +48,7 @@ class NavigationController extends GetxController {
   }
 
   // 🔹 Top tab selection
-  void updateTopTab(int index) {
+  void updateTopTab(int index, {bool autoLoadFeed = true}) {
     topTabIndex.value = index;
     isTopTabSelected.value = true;
     isSubPageOpen.value = false;
@@ -63,7 +63,7 @@ class NavigationController extends GetxController {
       case 1:
         _pageStack
           ..clear()
-          ..add(const NewFeed());
+          ..add(NewFeed(autoLoad: autoLoadFeed));
         break;
       case 2:
         _pageStack
@@ -92,13 +92,17 @@ class NavigationController extends GetxController {
   }
 
   // 🔹 Back to home tab (Explorer)
-  void backToHome() {
+  void backToHome() async {
     _pageStack
       ..clear()
       ..add(const NewFeed());
+
     isSubPageOpen.value = false;
-    topTabIndex.value = 1; // default Explorer
+    topTabIndex.value = 1;
     isTopTabSelected.value = true;
+
+    // Explicitly refresh feed API
+    await getIt<FeedsController>().getFeeds(isRefresh: true, showLoading: true);
   }
 
   //custom Tab data//
@@ -139,5 +143,74 @@ class NavigationController extends GetxController {
     Future.delayed(const Duration(milliseconds: 400), () {
       ShowcaseView.get().startShowCase([businessPartnerKey]);
     });
+  }
+
+  Future<void> redirectToFeedsFromDeepLink() async {
+    try {
+      // debugPrint('========== DEEP LINK REDIRECT START ==========');
+      // debugPrint('Current route: ${Get.currentRoute}');
+
+      // Always clear the deep-link/details route and enter the named main
+      // route. A widget route opened with Get.offAll can leave currentRoute
+      // pointing at the previous named route, so checking currentRoute here
+      // can leave the user on the wrong page.
+      // debugPrint('Opening MainScreen...');
+      unawaited(Get.offAllNamed(Routes.mainScreen));
+
+      // Get.offAllNamed returns a Future that completes when the new route is
+      // later removed. Do not await it here; wait for the route to become
+      // current instead, then let its first frame mount HomeGateScreen.
+      for (
+        var attempt = 0;
+        attempt < 100 && Get.currentRoute != Routes.mainScreen;
+        attempt++
+      ) {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
+      if (Get.currentRoute != Routes.mainScreen) {
+        throw StateError('MainScreen route did not become current.');
+      }
+      await WidgetsBinding.instance.endOfFrame;
+      // debugPrint('MainScreen is now current.');
+
+      // A cold-start deep link skips the normal HomeGate flow. Let it finish
+      // location setup before requesting feeds, otherwise the request may use
+      // unset/default coordinates.
+      final homeGateController = getIt<HomeGateController>();
+      while (!homeGateController.isReady.value &&
+          !homeGateController.hasError.value) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+
+      // debugPrint(
+      //   'HomeGate initialization finished. '
+      //   'Ready: ${homeGateController.isReady.value}, '
+      //   'error: ${homeGateController.hasError.value}',
+      // );
+
+      // Use the same tab action as a user tapping Feeds. This keeps tab state
+      // and the visible page stack in sync.
+      updateTopTab(1, autoLoadFeed: false);
+
+      // Wait until NewFeed is mounted before loading. The auto load is disabled
+      // for this instance so the cold-start redirect makes exactly one request.
+      await WidgetsBinding.instance.endOfFrame;
+
+      // debugPrint('NewFeed rendered successfully.');
+
+      await getIt<FeedsController>().getFeeds(
+        isRefresh: true,
+        showLoading: true,
+      );
+
+      // debugPrint(
+      //   'Feeds API completed. Total feeds: '
+      //   '${getIt<FeedsController>().feedList.length}',
+      // );
+      // debugPrint('========== DEEP LINK REDIRECT END ==========');
+    } catch (_) {
+      // debugPrint('DEEP LINK REDIRECT ERROR: $e');
+      // debugPrintStack(stackTrace: stackTrace);
+    }
   }
 }

@@ -15,8 +15,20 @@ class _AddOfferState extends State<AddOffer> {
 
   @override
   void initState() {
-    controller.clearOfferData();
     super.initState();
+
+    final args = Get.arguments;
+
+    final bool preserveData = args?['preserveData'] == true;
+
+    if (preserveData) {
+      controller.offerImage.value = args['image'];
+      controller.offerVideo.value = null;
+      controller.descriptionCtrl.text = args['description'] ?? '';
+      controller.titleCtrl.text = args['title'] ?? '';
+    } else {
+      controller.clearOfferData();
+    }
   }
 
   @override

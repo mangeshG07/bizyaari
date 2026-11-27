@@ -67,6 +67,8 @@ class _InstagramOfferViewState extends State<InstagramOfferView> {
         body: Obx(
           () => controller.isSingleOfferLoading.isTrue
               ? OfferDetailShimmer()
+              : controller.singleOffer.isEmpty
+              ? const Center(child: CircularProgressIndicator())
               : Stack(
                   children: [
                     SingleChildScrollView(
@@ -356,6 +358,7 @@ class _InstagramOfferViewState extends State<InstagramOfferView> {
       type: ShareEntityType.offer,
       id: widget.offerId.toString(),
       slug: controller.singleOffer['business_slug']?.toString() ?? '',
+      code: controller.singleOffer['unique_code']?.toString() ?? '',
     );
   }
 

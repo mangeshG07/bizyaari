@@ -28,9 +28,8 @@ class FeedCard extends StatelessWidget {
         side: BorderSide(color: Get.theme.dividerColor, width: 0.5),
       ),
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 12.w,
-        ).copyWith(top: 12.h, bottom: 4.h),
+        padding: EdgeInsets.symmetric(horizontal: 12.w)
+            .copyWith(top: 12.h, bottom: 4.h),
         child: Column(
           spacing: 8,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -362,6 +361,7 @@ class FeedCard extends StatelessWidget {
               slug: data['business_slug']?.toString() ?? '',
               type: ShareEntityType.post,
               id: data['post_id']?.toString() ?? '',
+              code: data['unique_code']?.toString() ?? '',
             );
           },
           child: EngagementAction(

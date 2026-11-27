@@ -28,13 +28,13 @@ class HomeController extends GetxController {
     // });
 
     // 🔄 React to location readiness
-    final locationController = getIt<LocationController>();
+    // final locationController = getIt<LocationController>();
 
-    ever(locationController.isLocationReady, (ready) {
-      if (ready == true && _initialApiCalled.value) {
-        getHomeApi(showLoading: false);
-      }
-    });
+    // ever(locationController.isLocationReady, (ready) {
+    //   if (ready == true && _initialApiCalled.value) {
+    //     getHomeApi(showLoading: false);
+    //   }
+    // });
   }
 
   Future<void> _loadInitialHome() async {

@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:businessbuddy/utils/exported_path.dart' hide Position;
 import 'package:intl/intl.dart';
 
@@ -334,6 +335,7 @@ class LBOController extends GetxController {
   /// ------------------------
   /// ADD NEW OFFER &&& EDIT OFFER
   /// ------------------------
+  ///
   final offerImage = Rx<File?>(null);
   final offerVideo = Rx<File?>(null);
   final titleCtrl = TextEditingController();
@@ -376,6 +378,10 @@ class LBOController extends GetxController {
       isOfferLoading.value = false;
     }
   }
+
+  /// ------------------------
+  /// EDIT OFFER API
+  /// ------------------------
 
   Future<void> editOffer(String offerId) async {
     isOfferLoading.value = true;
@@ -448,16 +454,21 @@ class LBOController extends GetxController {
   }
 
   /// ------------------------
-  /// SINGLE POST DETAILS
+  /// FETCHING SINGLE POST DETAILS API
   /// ------------------------
+
   final singlePost = <String, dynamic>{}.obs;
   final isSinglePostLoading = false.obs;
 
-  Future<void> getSinglePost(String postId, {bool showLoading = true}) async {
+  Future<void> getSinglePost(
+    String postId, {
+    bool showLoading = true,
+    String code = '',
+  }) async {
     if (showLoading) isSinglePostLoading.value = true;
     final userId = await LocalStorage.getString('user_id') ?? '';
     try {
-      final response = await _apiService.postDetails(postId, userId);
+      final response = await _apiService.postDetails(postId, userId, code);
 
       if (response['common']['status'] == true) {
         singlePost.value = response['data'] ?? {};
@@ -470,8 +481,9 @@ class LBOController extends GetxController {
   }
 
   /// ------------------------
-  /// SINGLE OFFER DETAILS
+  /// FETCHING SINGLE OFFER DETAILS API
   /// ------------------------
+
   final singleOffer = <String, dynamic>{}.obs;
   final isSingleOfferLoading = false.obs;
   final comments = [].obs;
@@ -484,6 +496,39 @@ class LBOController extends GetxController {
       final response = await _apiService.offerDetails(offerId, userId);
 
       if (response['common']['status'] == true) {
+        final data = response['data'];
+
+        final isExpired =
+            data['is_expired'] == true ||
+            data['is_expired'].toString().toLowerCase() == 'true';
+
+        final isActive =
+            data['is_active'] == true ||
+            data['is_active'].toString().toLowerCase() == 'true';
+
+        if (isExpired || !isActive) {
+          // singleOffer.clear();
+          // comments.clear();
+
+          // Wait until current async operation completes.
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
+            navController.redirectToFeedsFromDeepLink();
+            // if (Get.currentRoute != Routes.mainScreen) {
+            //   Get.offAllNamed(Routes.mainScreen);
+            //   await getIt<HomeGateController>().startFlow();
+            // }
+            // navController.updateTopTab(1);
+          });
+
+          return;
+        }
+
+        // if (response['data']['is_expired'].toString() == 'true' ||
+        //     response['data']['is_active'].toString() == 'false') {
+        //   Get.offAllNamed(Routes.mainScreen);
+        //   navController.backToHome();
+        // }
+
         singleOffer.value = response['data'] ?? {};
         comments.value = response['data']['comments'] ?? [];
       }
@@ -493,6 +538,10 @@ class LBOController extends GetxController {
       if (showLoading) isSingleOfferLoading.value = false;
     }
   }
+
+  /// ------------------------
+  /// ADD COMMENT TO OFFER API
+  /// ------------------------
 
   final isOfferCommentLoading = false.obs;
 
@@ -525,9 +574,9 @@ class LBOController extends GetxController {
   }
 
   /// ------------------------
-  /// COMMON ERROR HANDLER
+  /// DELETE BUSINESS API
   /// ------------------------
-  ///
+
   Future<void> deleteBusiness(
     String businessId, {
     bool showLoading = true,
@@ -548,4 +597,18 @@ class LBOController extends GetxController {
       if (showLoading) isDetailsLoading.value = false;
     }
   }
+
+  /// ------------------------
+  /// ADD NEW POST && OFFER WITH AI
+  /// ------------------------
+  final titleController = TextEditingController();
+  final aiNumberCtrl = TextEditingController();
+  final aiAddressCtrl = TextEditingController();
+  final aiAboutCtrl = TextEditingController();
+
+  final isGenerating = false.obs;
+  final generatedPrompt = ''.obs;
+  Uint8List? generatedImageBytes;
+
+  final generationStatus = ''.obs;
 }

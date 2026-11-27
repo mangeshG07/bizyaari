@@ -1,8 +1,10 @@
-import 'dart:developer';
-import 'dart:io';
+// import 'dart:developer';
+// import 'dart:io';
+
 import 'package:dio/dio.dart';
-import 'package:dio/io.dart';
-import 'package:flutter/foundation.dart';
+// import 'package:dio/io.dart';
+// import 'package:flutter/foundation.dart';
+
 import '../utils/exported_path.dart';
 
 class DioClient {
@@ -10,7 +12,7 @@ class DioClient {
     final options = BaseOptions(
       contentType: 'multipart/form-data',
       receiveDataWhenStatusError: true,
-      connectTimeout: const Duration(seconds: 30),
+      connectTimeout: const Duration(seconds: 60),
       sendTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 30),
     );
@@ -48,9 +50,9 @@ class DioClient {
           return handler.next(options);
         },
         onResponse: (response, handler) async {
-          if (kDebugMode) {
-            log('✅ Response: ${response.statusCode} → ${response.data}');
-          }
+          // if (kDebugMode) {
+          //   log('✅ Response: ${response.statusCode} → ${response.data}');
+          // }
           // final requestPath = response.requestOptions.path;
 
           if (response.data.containsKey('user_login') &&
@@ -83,11 +85,11 @@ class DioClient {
           return handler.next(response);
         },
         onError: (error, handler) {
-          if (kDebugMode) {
-            debugPrint(
-              '❌ Dio Error [${error.response?.statusCode}] → ${error.message}',
-            );
-          }
+          // if (kDebugMode) {
+          //   debugPrint(
+          //     '❌ Dio Error [${error.response?.statusCode}] → ${error.message}',
+          //   );
+          // }
           return handler.next(error);
         },
       ),

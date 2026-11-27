@@ -1,4 +1,6 @@
+import 'package:businessbuddy/components/animated_button.dart';
 import 'package:businessbuddy/utils/exported_path.dart';
+// import 'package:ui_package/ui_package.dart';
 
 class LboScreen extends StatefulWidget {
   const LboScreen({super.key});
@@ -52,7 +54,8 @@ class _LboScreenState extends State<LboScreen> {
   // ---------------- FAB -----------------
   Widget _buildExpandableFab() {
     return ExpandableFab(
-      distance: 70,
+      distance: 60,
+
       type: ExpandableFabType.up,
       openButtonBuilder: RotateFloatingActionButtonBuilder(
         fabSize: ExpandableFabSize.small,
@@ -84,6 +87,14 @@ class _LboScreenState extends State<LboScreen> {
           textColor: Colors.white,
           onPressed: () => Get.toNamed(Routes.addOffer),
         ),
+        AnimatedShadowButton(),
+        // _buildFabChild(
+        //   icon: Icons.post_add_rounded,
+        //   text: 'Generate with AI',
+        //   color: Colors.red,
+        //   textColor: Colors.white,
+        //   onPressed: () => Get.toNamed(Routes.generateWithAI),
+        // ),
       ],
     );
   }
@@ -96,30 +107,24 @@ class _LboScreenState extends State<LboScreen> {
     required Color textColor,
     required VoidCallback onPressed,
   }) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      child: FloatingActionButton.extended(
-        heroTag: null,
-        elevation: 0,
-        highlightElevation: 0,
-        backgroundColor: color,
-        foregroundColor: Colors.white,
-        onPressed: onPressed,
-        icon: Icon(icon, size: 20, color: textColor),
-        label: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: textColor,
-            ),
-          ),
+    return FloatingActionButton.extended(
+      heroTag: null,
+      elevation: 0,
+      highlightElevation: 0,
+      backgroundColor: color,
+      foregroundColor: Colors.white,
+      onPressed: onPressed,
+      icon: Icon(icon, size: 20, color: textColor),
+      label: Text(
+        text,
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          color: textColor,
         ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(25.r),
-        ),
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(25.r),
       ),
     );
   }
@@ -353,8 +358,7 @@ class _LboScreenState extends State<LboScreen> {
             ),
             SizedBox(height: 10.h),
             CustomText(
-              title:
-                  'Start by adding your business to showcase your brand, attract investors, and connect with potential partners.',
+              title: 'Start by adding your business to showcase your brand, attract investors, and connect with potential partners.',
               fontSize: 14.sp,
               maxLines: 5,
               color: primaryBlack,

@@ -76,10 +76,9 @@ class CustomMainHeader2 extends StatelessWidget {
                                           title: getIt<SearchNewController>()
                                               .address
                                               .value,
-                                          fontSize: 13.sp,
+                                          fontSize: 12.sp,
                                           color: primaryBlack,
-                                          fontWeight: FontWeight.bold,
-                                          maxLines: 1,
+                                          fontWeight: FontWeight.w600,
                                           textAlign: TextAlign.start,
                                         ),
                                       ),

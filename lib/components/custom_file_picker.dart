@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:businessbuddy/utils/exported_path.dart';
 import 'package:file_picker/file_picker.dart';
 
@@ -20,9 +21,9 @@ class CustomFilePicker {
   }
 
   static Future<File?> pickDocument() async {
-    final result = await FilePicker.platform.pickFiles();
-    if (result != null && result.files.single.path != null) {
-      return File(result.files.single.path!);
+    final result = await FilePicker.pickFiles();
+    if (result.single.path != null) {
+      return File(result.single.path!);
     }
     return null;
   }
@@ -47,13 +48,13 @@ class CustomFilePicker {
   static Future<List<File>?> pickDocumentMulti({
     bool allowMultiple = false,
   }) async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
-      allowMultiple: allowMultiple,
+    final result = await FilePicker.pickFiles(
+      // allowMultiple: allowMultiple,
       type: FileType.image, // ✅ only images
     );
 
-    if (result != null) {
-      return result.paths
+    if (result.isNotEmpty) {
+      return result
           .whereType<String>()
           .map((path) => File(path))
           .toList();

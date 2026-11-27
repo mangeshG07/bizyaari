@@ -76,7 +76,7 @@ class CustomText extends StatelessWidget {
 //   // }
 // }
 
-Widget buildSocialIconButton(Widget icon, var onTap) {
+Widget buildSocialIconButton(Widget icon, dynamic onTap) {
   return FilledButton.icon(
     style: FilledButton.styleFrom(
       padding: const EdgeInsets.all(8),

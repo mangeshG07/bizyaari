@@ -23,7 +23,7 @@ class ProfileController extends GetxController {
     educationCtrl.text = profileDetails['education'] ?? '';
     experienceCtrl.text = profileDetails['experience']?.toString() ?? '';
     specialization.value =
-        profileDetails['specialization_id']?.toString() ?? null;
+        profileDetails['specialization_id']?.toString();
   }
 
   Future<void> getProfile({bool showLoading = true}) async {

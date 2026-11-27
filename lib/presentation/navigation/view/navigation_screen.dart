@@ -122,7 +122,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
   }
 
   BottomNavigationBarItem _buildNavItem(
-    var icon,
+    dynamic icon,
     String label,
     int index,
     bool isSelected, {

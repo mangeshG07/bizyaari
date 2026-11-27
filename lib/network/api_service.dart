@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:businessbuddy/network/all_url.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
@@ -143,6 +144,7 @@ abstract class ApiService {
   Future<dynamic> postDetails(
     @Part(name: "post_id") String? postId,
     @Part(name: "user_id") String? userId,
+    @Part(name: "unique_code") String? uniqueCode,
   );
 
   @POST(AllUrl.offerDetails)
