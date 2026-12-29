@@ -38,6 +38,8 @@ class FeedsController extends GetxController {
           ? '${getIt<SpecialOfferController>().lat.value},${getIt<SpecialOfferController>().lng.value}'
           : '';
 
+      // print('lat==============.$lat');
+      // print('lng==============.$lng');
       final response = await _apiService.getFeeds(
         '$lat,$lng',
         // '18.5204,73.8567',

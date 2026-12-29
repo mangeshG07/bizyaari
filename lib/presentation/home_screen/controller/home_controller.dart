@@ -167,6 +167,11 @@ class HomeController extends GetxController {
         sliderList.value = data['sliders'] ?? [];
         showNotificationDot.value = data['show_notification'] ?? false;
         cautionData.value = data['caution_message'] ?? {};
+        final apiKey = data['oakey']?.toString() ?? '';
+
+        if (apiKey.trim().isNotEmpty) {
+          await LocalStorage.setString(apiSecretKey, apiKey);
+        }
         // showAlertSheet(data['caution_message'] ?? {});
       } else {
         isAvailable.value = response['common']['no_data_found'] ?? false;

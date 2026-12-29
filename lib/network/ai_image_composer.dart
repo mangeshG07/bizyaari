@@ -84,9 +84,9 @@ class AiImageComposer {
       final jpegBytes = img.encodeJpg(decoded, quality: 78);
 
       // 11. Print final image size
-      final sizeInKB = jpegBytes.length / 1024;
+      // final sizeInKB = jpegBytes.length / 1024;
 
-      debugPrint('Final Image Size: ${sizeInKB.toStringAsFixed(2)} KB');
+      // debugPrint('Final Image Size: ${sizeInKB.toStringAsFixed(2)} KB');
 
       // 12. Return compressed image
       return Uint8List.fromList(jpegBytes);

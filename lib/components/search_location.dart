@@ -390,22 +390,83 @@ class _SearchLocationState extends State<SearchLocation> {
     );
   }
 
-  void _onLocationSelected(Map<String, dynamic> searchPlace) async {
-    controller.addressController.text = searchPlace['description'] ?? '';
-    controller.address.value = searchPlace['description'] ?? '';
-    getIt<LocationController>().updateLocation(
-      lat: double.parse(searchPlace['lat']),
-      lng: double.parse(searchPlace['lng']),
-    );
-    controller.addressList.value = [];
-    _isLoading.value = false;
-    if (Get.isSnackbarOpen) {
-      Get.closeAllSnackbars();
-    }
+  Future<void> _onLocationSelected(Map<String, dynamic> searchPlace) async {
+    try {
+      _isLoading.value = true;
 
-    Get.back();
-    await getIt<HomeController>().getHomeApi();
+      final placeId = searchPlace['place_id']?.toString() ?? '';
+      final description = searchPlace['description']?.toString() ?? '';
+
+      if (placeId.isEmpty) {
+        throw Exception('Place ID is missing');
+      }
+
+      // Fetch actual coordinates and address details
+      final details = await getPlaceDetails(placeId);
+
+      if (details.isEmpty) {
+        throw Exception('Unable to fetch place details');
+      }
+
+      final lat = double.tryParse(details['lat'] ?? '');
+      final lng = double.tryParse(details['lng'] ?? '');
+
+      if (lat == null || lng == null) {
+        throw Exception('Invalid latitude or longitude');
+      }
+
+      // Update address
+      final address = details['formatted_address']?.isNotEmpty == true
+          ? details['formatted_address']!
+          : description;
+
+      controller.addressController.text = address;
+      controller.address.value = address;
+
+      // Update coordinates
+      getIt<LocationController>().updateLocation(lat: lat, lng: lng);
+
+      controller.addressList.clear();
+
+      if (Get.isSnackbarOpen) {
+        Get.closeAllSnackbars();
+      }
+
+      Get.back();
+
+      await getIt<HomeController>().getHomeApi();
+    } catch (e) {
+      // debugPrint('LOCATION SELECTION ERROR: $e');
+      // debugPrintStack(stackTrace: stackTrace);
+
+      Get.snackbar(
+        'Error',
+        'Unable to fetch location details. Please try again.',
+      );
+    } finally {
+      _isLoading.value = false;
+    }
   }
+
+  // void _onLocationSelected(Map<String, dynamic> searchPlace) async {
+  //   print('searchPlace=======>$searchPlace');
+  //
+  //   controller.addressController.text = searchPlace['description'] ?? '';
+  //   controller.address.value = searchPlace['description'] ?? '';
+  //
+  //   getIt<LocationController>().updateLocation(
+  //     lat: double.parse(searchPlace['lat']?.toString() ?? ''),
+  //     lng: double.parse(searchPlace['lng']?.toString() ?? ''),
+  //   );
+  //   controller.addressList.value = [];
+  //   _isLoading.value = false;
+  //   if (Get.isSnackbarOpen) {
+  //     Get.closeAllSnackbars();
+  //   }
+  //
+  //   Get.back();
+  //   await getIt<HomeController>().getHomeApi();
+  // }
 
   void _showCurrentLocationLoader() {
     Get.dialog(

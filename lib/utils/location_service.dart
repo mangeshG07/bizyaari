@@ -117,6 +117,7 @@ Future<List<Map<String, dynamic>>> getPlaces(String search) async {
     for (final suggestion in suggestions) {
       final prediction = suggestion['placePrediction'];
 
+
       if (prediction == null) continue;
 
       final placeId = prediction['placeId']?.toString() ?? '';

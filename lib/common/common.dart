@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:businessbuddy/utils/exported_path.dart';
 
 Widget buildReviewTile({
@@ -102,6 +103,7 @@ Widget buildGridImages(dynamic data, String type, {bool isEdit = false}) {
             data,
             index,
             isEdit,
+            isApproved,
           );
         },
         child: Stack(
@@ -332,6 +334,7 @@ void showPostBottomSheet(
   dynamic data,
   int initialIndex,
   bool isEdit,
+  bool isApproved,
 ) async {
   final controller = getIt<LBOController>();
 
@@ -343,14 +346,18 @@ void showPostBottomSheet(
   // Load initial item
   if (type == 'post') {
     await controller.getSinglePost(postId);
-    _showPost(controller, isEdit: isEdit);
+    _showPost(controller, isEdit: isEdit, isApproved: isApproved);
   } else {
     await controller.getSingleOffer(postId);
-    _showOffer(controller, isEdit: isEdit);
+    _showOffer(controller, isEdit: isEdit, isApproved: isApproved);
   }
 }
 
-Future<dynamic> _showPost(LBOController controller, {bool isEdit = false}) {
+Future<dynamic> _showPost(
+  LBOController controller, {
+  bool isEdit = false,
+  bool isApproved = false,
+}) {
   return Get.bottomSheet(
     ConstrainedBox(
       constraints: BoxConstraints(maxHeight: Get.height * 0.85.h),
@@ -505,9 +512,8 @@ Future<dynamic> _showPost(LBOController controller, {bool isEdit = false}) {
                             children: [
                               Container(
                                 decoration: BoxDecoration(
-                                  color: Theme.of(
-                                    Get.context!,
-                                  ).scaffoldBackgroundColor,
+                                  color: Theme.of(Get.context!)
+                                      .scaffoldBackgroundColor,
                                   border: Border.all(
                                     width: 0.5,
                                     color: lightGrey,
@@ -578,9 +584,8 @@ Future<dynamic> _showPost(LBOController controller, {bool isEdit = false}) {
                                     child: Container(
                                       padding: EdgeInsets.all(8.w),
                                       decoration: BoxDecoration(
-                                        color: Theme.of(
-                                          Get.context!,
-                                        ).dividerColor,
+                                        color: Theme.of(Get.context!)
+                                            .dividerColor,
                                         shape: BoxShape.circle,
                                         border: Border.all(
                                           color: lightGrey,
@@ -627,14 +632,56 @@ Future<dynamic> _showPost(LBOController controller, {bool isEdit = false}) {
 
                               // Likes and Comments count
                               Row(
+                                spacing: 8.w,
                                 children: [
                                   // Likes count
                                   _buildLikeIconData(controller),
 
-                                  SizedBox(width: 8.w),
-
                                   // Comment count
                                   _buildComment(controller),
+
+                                  if (isApproved)
+                                    GestureDetector(
+                                      onTap: () {
+                                        AppShare.share(
+                                          type: ShareEntityType.post,
+                                          id:
+                                              controller.singlePost['id']
+                                                  ?.toString() ??
+                                              '',
+                                          slug:
+                                              controller
+                                                  .singlePost['business_slug']
+                                                  ?.toString() ??
+                                              '',
+                                          code:
+                                              controller
+                                                  .singlePost['unique_code']
+                                                  ?.toString() ??
+                                              '',
+                                        );
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 8.w,
+                                          vertical: 6.h,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: lightGrey,
+                                          borderRadius: BorderRadius.circular(
+                                            8.r,
+                                          ),
+                                          border: Border.all(
+                                            color: textLightGrey,
+                                          ),
+                                        ),
+                                        child: HugeIcon(
+                                          icon: HugeIcons.strokeRoundedSent,
+                                          size: 16.sp,
+                                          color: primaryBlack,
+                                        ),
+                                      ),
+                                    ),
                                 ],
                               ),
                             ],
@@ -646,9 +693,8 @@ Future<dynamic> _showPost(LBOController controller, {bool isEdit = false}) {
                           Container(
                             padding: EdgeInsets.all(16.w),
                             decoration: BoxDecoration(
-                              color: Theme.of(
-                                Get.context!,
-                              ).scaffoldBackgroundColor,
+                              color: Theme.of(Get.context!)
+                                  .scaffoldBackgroundColor,
                               borderRadius: BorderRadius.circular(12.r),
                               border: Border.all(color: lightGrey, width: 1),
                             ),
@@ -727,9 +773,9 @@ Widget _buildComment(LBOController controller) {
       border: Border.all(color: textLightGrey),
     ),
     child: Row(
+      spacing: 4.w,
       children: [
         Icon(Icons.comment_outlined, size: 16.r, color: primaryBlack),
-        SizedBox(width: 6.w),
         Text(
           controller.singlePost['comments_count']?.toString() ?? '0',
           style: TextStyle(
@@ -839,7 +885,11 @@ Widget _buildLikeIconData(LBOController controller) {
   );
 }
 
-Future<dynamic> _showOffer(LBOController controller, {bool isEdit = false}) {
+Future<dynamic> _showOffer(
+  LBOController controller, {
+  bool isEdit = false,
+  bool isApproved = false,
+}) {
   return Get.bottomSheet(
     ConstrainedBox(
       key: ValueKey(controller.singleOffer['id']?.toString() ?? ''),
@@ -988,9 +1038,8 @@ Future<dynamic> _showOffer(LBOController controller, {bool isEdit = false}) {
                               children: [
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Theme.of(
-                                      Get.context!,
-                                    ).scaffoldBackgroundColor,
+                                    color: Theme.of(Get.context!)
+                                        .scaffoldBackgroundColor,
                                     borderRadius: BorderRadius.circular(16.r),
                                     border: Border.all(
                                       width: 0.5,
@@ -1058,9 +1107,8 @@ Future<dynamic> _showOffer(LBOController controller, {bool isEdit = false}) {
                                       child: Container(
                                         padding: EdgeInsets.all(8.w),
                                         decoration: BoxDecoration(
-                                          color: Theme.of(
-                                            Get.context!,
-                                          ).dividerColor,
+                                          color: Theme.of(Get.context!)
+                                              .dividerColor,
                                           shape: BoxShape.circle,
                                           border: Border.all(
                                             color: lightGrey,

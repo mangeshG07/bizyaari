@@ -1,6 +1,5 @@
 import 'package:businessbuddy/utils/exported_path.dart';
 
-
 /// Firebase background notification handler
 @pragma('vm:entry-point')
 Future<void> backgroundHandler(RemoteMessage message) async {

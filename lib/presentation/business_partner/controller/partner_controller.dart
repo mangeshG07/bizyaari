@@ -169,8 +169,8 @@ class PartnerDataController extends GetxController {
       if (difference > updateMinutes) {
         showDisclaimerIfNeeded(htmlData);
       }
-    } catch (e) {
-      debugPrint("Disclaimer date error: $e");
+    } catch (_) {
+      // debugPrint("Disclaimer date error: $e");
     }
   }
 

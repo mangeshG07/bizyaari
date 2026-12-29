@@ -92,9 +92,9 @@ class _NotificationListState extends State<NotificationList> {
                               break;
 
                             default:
-                              debugPrint(
-                                'Unknown notification action: $action',
-                              );
+                              // debugPrint(
+                              //   'Unknown notification action: $action',
+                              // );
                           }
 
                           /// 🔹 Mark notification as read

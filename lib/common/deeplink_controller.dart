@@ -27,11 +27,11 @@ class DeepLinkController extends GetxController {
     // Listen first so links are not missed during initialization.
     _linkSubscription = _appLinks.uriLinkStream.listen(
       (uri) {
-        debugPrint('Received Deep Link: $uri');
+        // debugPrint('Received Deep Link: $uri');
         _receiveDeepLink(uri);
       },
       onError: (error) {
-        debugPrint('Deep Link Error: $error');
+        // debugPrint('Deep Link Error: $error');
       },
     );
 
@@ -40,11 +40,11 @@ class DeepLinkController extends GetxController {
       final initialLink = await _appLinks.getInitialLink();
 
       if (initialLink != null) {
-        debugPrint('Initial Deep Link: $initialLink');
+        // debugPrint('Initial Deep Link: $initialLink');
         _receiveDeepLink(initialLink);
       }
     } catch (e) {
-      debugPrint('Initial Link Error: $e');
+      // debugPrint('Initial Link Error: $e');
     }
   }
 
@@ -54,7 +54,7 @@ class DeepLinkController extends GetxController {
 
   void _receiveDeepLink(Uri uri) {
     if (_parseDeepLink(uri) == null) {
-      debugPrint('Unsupported Deep Link: $uri');
+      // debugPrint('Unsupported Deep Link: $uri');
       return;
     }
 
@@ -119,13 +119,13 @@ class DeepLinkController extends GetxController {
 
     _pendingUri = null;
 
-    final slug = data['slug']!;
+    // final slug = data['slug']!;
     final type = data['type']!;
     final id = data['id']!;
 
-    debugPrint('Deep Link Slug: $slug');
-    debugPrint('Deep Link Type: $type');
-    debugPrint('Deep Link ID: $id');
+    // debugPrint('Deep Link Slug: $slug');
+    // debugPrint('Deep Link Type: $type');
+    // debugPrint('Deep Link ID: $id');
 
     if (type == 'post') {
       Get.offAll(

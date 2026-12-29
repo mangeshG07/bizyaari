@@ -18,7 +18,7 @@ Future<http.Client> getHttpClient() async {
 String get googleMapsApi => dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '';
 
 class OpenAIConfig {
-  static String get apiSecretKey => dotenv.env['OPENAI_API_KEY'] ?? '';
+  // static String get apiSecretKey => dotenv.env['OPENAI_API_KEY'] ?? '';
   static const String gptBaseUrl = 'https://api.openai.com/v1';
 
   static const String textModel = 'gpt-4.1-mini';
@@ -29,10 +29,10 @@ class OpenAIConfig {
 }
 
 class AllUrl {
-  static const String base = "https://bizyaari.diabot.in";
+  // static const String base = "https://bizyaari.diabot.in";
   // static const String base = "http://192.168.29.37/bizyaari";
   // static const String base = "https://businessbuddy.deepmindsit.com";
-  // static const String base = "https://bizyaari.com";
+  static const String base = "https://bizyaari.com";
   static const String baseUrl = "$base/api/user/v1";
 
   static const String sendOtp = '$baseUrl/check_user';

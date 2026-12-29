@@ -22,27 +22,58 @@ class AiImageResult {
 class AiImageService {
   late final Dio _dio;
 
-  final _promptBuilder = AiImagePromptBuilder();
+  final AiImagePromptBuilder _promptBuilder = AiImagePromptBuilder();
 
-  AiImageService() {
-    if (OpenAIConfig.apiSecretKey.isEmpty) {
+  AiImageService._(this._dio);
+
+  static Future<AiImageService> create() async {
+    final apiKey = await LocalStorage.getString(apiSecretKey);
+
+    if (apiKey == null || apiKey.trim().isEmpty) {
       throw Exception('OpenAI API key is missing.');
     }
 
-    _dio = Dio(
+    final dio = Dio(
       BaseOptions(
         baseUrl: OpenAIConfig.gptBaseUrl,
         connectTimeout: const Duration(seconds: 60),
         receiveTimeout: const Duration(seconds: 180),
         sendTimeout: const Duration(seconds: 30),
         headers: {
-          'Authorization': 'Bearer ${OpenAIConfig.apiSecretKey}',
+          'Authorization': 'Bearer ${apiKey.trim()}',
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
       ),
     );
+
+    return AiImageService._(dio);
   }
+
+  //
+  // AiImageService() {
+  //
+  //   await LocalStorage.getString(apiSecretKey);
+  //
+  //
+  //   if (OpenAIConfig.apiSecretKey.isEmpty) {
+  //     throw Exception('OpenAI API key is missing.');
+  //   }
+  //
+  //   _dio = Dio(
+  //     BaseOptions(
+  //       baseUrl: OpenAIConfig.gptBaseUrl,
+  //       connectTimeout: const Duration(seconds: 60),
+  //       receiveTimeout: const Duration(seconds: 180),
+  //       sendTimeout: const Duration(seconds: 30),
+  //       headers: {
+  //         'Authorization': 'Bearer ${OpenAIConfig.apiSecretKey}',
+  //         'Content-Type': 'application/json',
+  //         'Accept': 'application/json',
+  //       },
+  //     ),
+  //   );
+  // }
 
   // ============================================================
   // MAIN IMAGE GENERATION
@@ -98,10 +129,13 @@ class AiImageService {
       // businessImageBytes: logoBytes,
     );
 
+    // print('generatedPrompt=============.$generatedPrompt');
+
     final logoBytes = await logoFuture;
 
     // Generate the poster from text. The original logo is overlaid separately.
     final generatedImageBytes = await generateImage(prompt: generatedPrompt);
+    // print('generatedImageBytes=============.$generatedImageBytes');
 
     // Add the original logo patch, watermark, and address.
     final finalImageBytes = await AiImageComposer.compose(
@@ -111,9 +145,9 @@ class AiImageService {
       watermark: watermark,
     );
 
-    final sizeInKB = finalImageBytes.length / 1024;
+    // final sizeInKB = finalImageBytes.length / 1024;
 
-    debugPrint('Final Image Size: ${sizeInKB.toStringAsFixed(2)} KB');
+    // debugPrint('Final Image Size: ${sizeInKB.toStringAsFixed(2)} KB');
 
     return AiImageResult(
       generatedPrompt: generatedPrompt,

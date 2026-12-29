@@ -53,7 +53,7 @@ class SplashController extends GetxController {
       final isDeepLinkHandled = deepLinkController.activateNavigation();
 
       if (isDeepLinkHandled) {
-        debugPrint('Deep link navigation completed');
+        // debugPrint('Deep link navigation completed');
         return;
       }
 

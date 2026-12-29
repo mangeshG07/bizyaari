@@ -20,12 +20,11 @@ class _AddWithAiState extends State<AddWithAi> {
     controller.titleController.clear();
     controller.aiAboutCtrl.clear();
     controller.generatedImageBytes = null;
-    aiImageService = AiImageService();
-
     _getUserNumber();
   }
 
   void _getUserNumber() async {
+    aiImageService = await AiImageService.create();
     controller.aiNumberCtrl.text =
         await LocalStorage.getString('mobile_no') ?? '';
     if (controller.businessList.isEmpty) {
@@ -431,7 +430,6 @@ class _AddWithAiState extends State<AddWithAi> {
       controller.generationStatus.value =
           'Understanding your business details...';
     });
-
     try {
       // STEP 1 + STEP 2
 
@@ -447,7 +445,6 @@ class _AddWithAiState extends State<AddWithAi> {
         businessAddress: controller.aiAddressCtrl.text.trim(),
         businessLogoUrl: businessImage,
       );
-
       // final result = await aiImageService.generatePromotionalImage(
       //   businessImage: businessImage,
       //   businessName: businessName,
@@ -472,11 +469,10 @@ class _AddWithAiState extends State<AddWithAi> {
       });
 
       _showMessage('Promotional image generated successfully!');
-    } catch (e, stacktrace) {
+    } catch (e) {
       if (!mounted) return;
-      // print('errrrrrrrrrrrrrrrrrrrrrrrrror============?$e');
-      // print('stacktrace============?$stacktrace');
-      _showMessage(e.toString().replaceFirst('Exception: ', ''));
+
+      _showMessage('Something Went Wrong.Please try again');
       controller.isGenerating.value = false;
     } finally {
       if (mounted) {
